@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>徐京徽 · AI 研究与创作实践</title>
+  <link rel="stylesheet" href="/page-transition.css">
+  <script src="/page-transition.js"></script>
+
+  <meta name="description" content="徐京徽，珀乐互动科技 CTO、生数科技（Vidu）核心创始团队成员。研究论文、AI 项目实践、媒体访谈与演讲授课。">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/assets/xu-jinghui-mask.png">
+  <link rel="stylesheet" href="/hello.css">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const navigation = performance.getEntriesByType('navigation')[0];
+      const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      let seen = false;
+      try { seen = sessionStorage.getItem('portfolio:welcomed') === '1'; } catch {}
+      const willIntro = !seen && !root.hasAttribute('data-route-arrival') &&
+          (!location.hash || location.hash === '#hero') && navigation?.type !== 'back_forward' && allowMotion;
+      if (willIntro) {
+        root.classList.add('intro-playing', 'intro-covered', 'hero-anim');
+        try { sessionStorage.setItem('portfolio:welcomed', '1'); } catch {}
+      } else if (allowMotion && (!location.hash || location.hash === '#hero')) {
+        if (root.hasAttribute('data-route-arrival')) root.style.setProperty('--hero-in-base', '.22s');
+        root.classList.add('hero-anim', 'hero-reveal');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="works.css">
+  <link rel="stylesheet" href="papers.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="/text-entrance.css">
+  <link rel="stylesheet" href="/site-menu.css">
+  <link rel="stylesheet" href="/glass.css">
+  <script src="/text-entrance.js"></script>
+  <script src="content.js" defer></script>
+  <script src="story-motion.js" defer></script>
+  <script src="story-webbing.js" defer></script>
+  <script src="story-ribbon.js" defer></script>
+  <script src="story.js" defer></script>
+  <script src="works.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="contact.js" defer></script>
+  <script src="/site-menu.js" defer></script>
+  <script src="app.js" defer></script>
+<link rel="stylesheet" href="/heading-numbers.css">
+</head>
+<body>
+  <div class="site-hello" aria-hidden="true" translate="no">
+    <div class="hello-words">
+      <span lang="en" data-hold-ms="550">Hello</span>
+      <span lang="fr">Bonjour</span>
+      <span lang="hi">स्वागत हे</span>
+      <span lang="it">Ciao</span>
+      <span lang="pt">Olá</span>
+      <span lang="ja">おい</span>
+      <span lang="sv">Hallå</span>
+      <span lang="de" data-hold-ms="160">Guten tag</span>
+      <span lang="nl" data-hold-ms="210">Hallo</span>
+      <span lang="zh-CN" data-hold-ms="1000">你好</span>
+    </div>
+  </div>
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs><path id="arrow-up-right-path" d="M3.5 16.5 16.1 3.9M4.5 3.8h11.8v11.8"/></defs></svg>
+  <template id="arrow-up-right">
+    <svg focusable="false" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55"><use href="#arrow-up-right-path"/></svg>
+  </template>
+  <main>
+    <section class="hero" id="hero" tabindex="-1" aria-label="首页">
+      <header class="hero-header">
+        <div class="header-identity">
+          <a class="wordmark" href="#hero" lang="zh-CN" translate="no" aria-label="徐京徽 · 首页"><svg class="brand-logo" width="50" height="26" viewBox="0 0 447.11 230.44" fill="currentColor" aria-hidden="true"><path d="M 27.70 36.49 A 15.80 15.80 0 0 0 27.70 56.80 L 53.22 87.22 A 15.80 15.80 0 0 0 77.43 87.22 L 83.17 80.38 A 15.80 15.80 0 0 0 83.17 60.06 L 57.65 29.64 A 15.80 15.80 0 0 0 33.44 29.64 L 27.70 36.49 Z"/><path d="M 27.70 173.63 A 15.80 15.80 0 0 0 27.70 193.95 L 33.44 200.80 A 15.80 15.80 0 0 0 57.65 200.80 L 178.47 56.80 A 15.80 15.80 0 0 0 178.47 36.49 L 172.73 29.64 A 15.80 15.80 0 0 0 148.52 29.64 L 27.70 173.63 Z"/><path d="M 122.99 150.06 A 15.80 15.80 0 0 0 122.99 170.38 L 148.52 200.80 A 15.80 15.80 0 0 0 172.73 200.80 L 293.55 56.80 A 15.80 15.80 0 0 0 293.55 36.49 L 287.80 29.64 A 15.80 15.80 0 0 0 263.60 29.64 L 163.07 149.44 A 3.20 3.20 0 0 1 158.17 149.44 L 150.63 140.46 A 12.78 12.78 0 0 0 131.05 140.46 L 122.99 150.06 Z"/><path d="M 269.54 112.56 A 15.80 15.80 0 0 0 269.54 132.88 L 284.46 150.66 A 3.20 3.20 0 0 1 284.46 154.78 L 268.64 173.63 A 15.80 15.80 0 0 0 268.64 193.95 L 274.38 200.80 A 15.80 15.80 0 0 0 298.59 200.80 L 419.41 56.80 A 15.80 15.80 0 0 0 419.41 36.49 L 413.67 29.64 A 15.80 15.80 0 0 0 389.46 29.64 L 315.01 118.37 A 3.20 3.20 0 0 1 310.11 118.37 L 299.49 105.72 A 15.80 15.80 0 0 0 275.28 105.72 L 269.54 112.56 Z"/></svg><span class="wordmark-name sr-only">徐京徽</span></a>
+        </div>
+        <div class="header-nav-col">
+          <nav aria-label="主导航" class="section-nav">
+            <a data-entrance="lead" href="/" aria-current="page"><span class="nav-label">首页</span></a>
+            <a data-entrance="lead" href="/career/"><span class="nav-label">工作履历</span></a>
+            <a data-entrance="lead" href="/research/"><span class="nav-label">研究论文</span></a>
+            <a data-entrance="body" href="/talks/"><span class="nav-label">演讲与媒体</span></a>
+            <a data-entrance="detail" href="/contact/"><span class="nav-label">联系合作</span></a>
+          </nav>
+        </div>
+        <button class="hero-menu-open" type="button" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">菜单</button>
+      </header>
+
+      <h1 id="portfolio-name" class="sr-only" lang="zh-CN" translate="no">徐京徽</h1>
+
+      <!-- Exact-height flush satin XJH watermark (kisses top & bottom edges with zero gap or clipping) -->
+      <svg class="hero-ed-emboss" viewBox="20 23.99 407.11 182.46" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <g id="hero-wm-xjh">
+            <path d="M 27.70 36.49 A 15.80 15.80 0 0 0 27.70 56.80 L 53.22 87.22 A 15.80 15.80 0 0 0 77.43 87.22 L 83.17 80.38 A 15.80 15.80 0 0 0 83.17 60.06 L 57.65 29.64 A 15.80 15.80 0 0 0 33.44 29.64 L 27.70 36.49 Z"/>
+            <path d="M 27.70 173.63 A 15.80 15.80 0 0 0 27.70 193.95 L 33.44 200.80 A 15.80 15.80 0 0 0 57.65 200.80 L 178.47 56.80 A 15.80 15.80 0 0 0 178.47 36.49 L 172.73 29.64 A 15.80 15.80 0 0 0 148.52 29.64 L 27.70 173.63 Z"/>
+            <path d="M 122.99 150.06 A 15.80 15.80 0 0 0 122.99 170.38 L 148.52 200.80 A 15.80 15.80 0 0 0 172.73 200.80 L 293.55 56.80 A 15.80 15.80 0 0 0 293.55 36.49 L 287.80 29.64 A 15.80 15.80 0 0 0 263.60 29.64 L 163.07 149.44 A 3.20 3.20 0 0 1 158.17 149.44 L 150.63 140.46 A 12.78 12.78 0 0 0 131.05 140.46 L 122.99 150.06 Z"/>
+            <path d="M 269.54 112.56 A 15.80 15.80 0 0 0 269.54 132.88 L 284.46 150.66 A 3.20 3.20 0 0 1 284.46 154.78 L 268.64 173.63 A 15.80 15.80 0 0 0 268.64 193.95 L 274.38 200.80 A 15.80 15.80 0 0 0 298.59 200.80 L 419.41 56.80 A 15.80 15.80 0 0 0 419.41 36.49 L 413.67 29.64 A 15.80 15.80 0 0 0 389.46 29.64 L 315.01 118.37 A 3.20 3.20 0 0 1 310.11 118.37 L 299.49 105.72 A 15.80 15.80 0 0 0 275.28 105.72 L 269.54 112.56 Z"/>
+          </g>
+          <clipPath id="hero-wm-clip">
+            <path d="M 27.70 36.49 A 15.80 15.80 0 0 0 27.70 56.80 L 53.22 87.22 A 15.80 15.80 0 0 0 77.43 87.22 L 83.17 80.38 A 15.80 15.80 0 0 0 83.17 60.06 L 57.65 29.64 A 15.80 15.80 0 0 0 33.44 29.64 L 27.70 36.49 Z"/>
+            <path d="M 27.70 173.63 A 15.80 15.80 0 0 0 27.70 193.95 L 33.44 200.80 A 15.80 15.80 0 0 0 57.65 200.80 L 178.47 56.80 A 15.80 15.80 0 0 0 178.47 36.49 L 172.73 29.64 A 15.80 15.80 0 0 0 148.52 29.64 L 27.70 173.63 Z"/>
+            <path d="M 122.99 150.06 A 15.80 15.80 0 0 0 122.99 170.38 L 148.52 200.80 A 15.80 15.80 0 0 0 172.73 200.80 L 293.55 56.80 A 15.80 15.80 0 0 0 293.55 36.49 L 287.80 29.64 A 15.80 15.80 0 0 0 263.60 29.64 L 163.07 149.44 A 3.20 3.20 0 0 1 158.17 149.44 L 150.63 140.46 A 12.78 12.78 0 0 0 131.05 140.46 L 122.99 150.06 Z"/>
+            <path d="M 269.54 112.56 A 15.80 15.80 0 0 0 269.54 132.88 L 284.46 150.66 A 3.20 3.20 0 0 1 284.46 154.78 L 268.64 173.63 A 15.80 15.80 0 0 0 268.64 193.95 L 274.38 200.80 A 15.80 15.80 0 0 0 298.59 200.80 L 419.41 56.80 A 15.80 15.80 0 0 0 419.41 36.49 L 413.67 29.64 A 15.80 15.80 0 0 0 389.46 29.64 L 315.01 118.37 A 3.20 3.20 0 0 1 310.11 118.37 L 299.49 105.72 A 15.80 15.80 0 0 0 275.28 105.72 L 269.54 112.56 Z"/>
+          </clipPath>
+          <filter id="hero-wm-satin" x="-5%" y="-5%" width="112%" height="112%">
+            <feDropShadow dx="0.55" dy="0.18" stdDeviation="0.5" flood-color="#14161a" flood-opacity=".052"/>
+            <feDropShadow dx="-0.22" dy="0" stdDeviation="0.22" flood-color="#14161a" flood-opacity=".03"/>
+          </filter>
+        </defs>
+        <g class="hero-wm-stage">
+          <use href="#hero-wm-xjh" fill="rgba(255, 255, 255, .034)" filter="url(#hero-wm-satin)"/>
+          <g clip-path="url(#hero-wm-clip)">
+            <use href="#hero-wm-xjh" fill="none" stroke="#ffffff" stroke-opacity=".042" stroke-width="0.44" transform="translate(0.24 0.12)"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Editorial poster centerpiece -->
+      <div class="hero-ed-stage hero-stage">
+        <!-- Soft studio floor transition at bottom edge -->
+        <div class="hero-ed-vignette" aria-hidden="true"></div>
+
+        <div class="hero-ed-poster">
+          <!-- Monumental rounded condensed wordmark + mid flanks -->
+          <div class="hero-ed-upper" aria-hidden="true" lang="en">
+            <svg class="hero-ed-title-svg" viewBox="0 0 670.35 335.06" preserveAspectRatio="xMidYMin meet" role="presentation">
+              <defs>
+                <linearGradient id="hero-title-white" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="331.06">
+                  <stop offset="0%" stop-color="#e4e4e4" stop-opacity=".86"/>
+                  <stop offset="100%" stop-color="#d8d8d8" stop-opacity=".82"/>
+                </linearGradient>
+                <filter id="hero-title-glow" x="-8%" y="-14%" width="116%" height="136%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1c1c1c" flood-opacity=".12"/>
+                </filter>
+              </defs>
+              <g class="hero-ed-title-group" fill="url(#hero-title-white)" filter="url(#hero-title-glow)">
+                <path class="hero-ed-glyph" style="--i:0" d="M4.00 292.54C4.00 287.53 6.82 284.39 11.43 284.27C14.78 283.26 17.59 280.80 19.93 276.62C21.88 273.57 22.85 268.35 22.85 260.94L22.85 16.48C22.85 10.90 26.27 7.48 31.85 7.48L48.95 7.48C54.53 7.48 57.95 10.90 57.95 16.48L57.95 268.35C57.95 285.77 54.70 301.88 46.57 313.64C39.85 323.38 29.33 329.83 14.09 330.77C7.84 330.68 4.00 327.48 4.00 322.35L4.00 292.54Z"/>
+                <path class="hero-ed-glyph" style="--i:1" d="M82.33 16.48C82.33 10.90 85.75 7.48 91.33 7.48L108.42 7.48C114.00 7.48 117.42 10.90 117.42 16.48L117.42 318.58C117.42 324.16 114.00 327.58 108.42 327.58L91.33 327.58C85.75 327.58 82.33 324.16 82.33 318.58L82.33 16.48Z"/>
+                <path class="hero-ed-glyph" style="--i:2" d="M180.48 160.78L177.71 146.78C177.61 146.28 177.24 145.97 176.73 145.97L176.11 145.97C175.79 145.97 175.60 146.28 175.60 146.79L175.60 318.58C175.60 324.16 172.18 327.58 166.60 327.58L152.43 327.58C146.84 327.58 143.43 324.16 143.43 318.58L143.43 16.48C143.43 10.90 146.84 7.48 152.43 7.48L167.28 7.48C171.83 7.48 175.18 10.22 176.10 14.68L208.75 174.28L211.52 188.28C211.61 188.78 211.99 189.09 212.49 189.09L213.12 189.09C213.43 189.09 213.62 188.78 213.62 188.27L213.62 16.48C213.62 10.90 217.04 7.48 222.62 7.48L236.80 7.48C242.38 7.48 245.80 10.90 245.80 16.48L245.80 318.58C245.80 324.16 242.38 327.58 236.80 327.58L221.95 327.58C217.39 327.58 214.04 324.84 213.13 320.38L180.48 160.78Z"/>
+                <path class="hero-ed-glyph" style="--i:3" d="M337.03 122.46C331.45 122.46 328.03 119.04 328.03 113.46L328.03 73.24C328.03 64.53 326.73 58.44 323.48 53.21C321.85 51.03 319.25 49.73 316.32 49.73C310.15 49.73 307.23 55.82 305.93 61.49C304.95 64.97 304.62 68.89 304.62 73.24L304.62 265.74C304.62 274.88 306.25 280.98 309.50 285.77C311.12 287.95 313.40 289.25 316.32 289.25C322.50 289.25 325.43 284.03 326.73 277.49C327.70 274.45 328.03 270.53 328.03 265.74L328.03 213.68C328.03 210.04 325.79 207.81 322.16 207.81L317.70 207.81C315.44 207.81 314.05 205.58 314.05 201.94L314.05 177.18C314.05 171.60 317.47 168.18 323.05 168.18L354.12 168.18C359.70 168.18 363.12 171.60 363.12 177.18L363.12 318.84C363.12 324.26 359.81 327.58 354.39 327.58L347.75 327.58C344.39 327.58 341.65 325.14 340.55 321.17L339.20 316.31C338.52 313.85 336.56 314.57 334.05 318.23C327.91 325.94 319.99 331.06 310.80 331.06C299.43 331.06 291.62 327.14 285.78 320.17C279.93 313.64 276.03 305.37 273.43 296.66C270.50 286.64 269.20 274.88 269.53 261.82L269.53 73.24C269.85 60.62 271.80 48.86 275.38 38.84C278.30 30.13 282.53 21.42 289.03 14.89C295.53 8.36 304.62 4.00 316.32 4.00C328.03 4.00 336.80 8.36 343.30 14.89C349.80 21.42 354.35 30.13 357.28 38.84C360.85 48.86 362.80 60.62 363.12 73.24L363.12 113.46C363.12 119.04 359.70 122.46 354.12 122.46L337.03 122.46Z"/>
+                <path class="hero-ed-glyph" style="--i:4" d="M451.20 197.22C451.20 191.64 447.78 188.22 442.20 188.22L432.13 188.22C427.03 188.22 423.90 191.64 423.90 197.22L423.90 318.58C423.90 324.16 420.48 327.58 414.90 327.58L397.80 327.58C392.22 327.58 388.80 324.16 388.80 318.58L388.80 16.48C388.80 10.90 392.22 7.48 397.80 7.48L414.90 7.48C420.48 7.48 423.90 10.90 423.90 16.48L423.90 130.88C423.90 136.46 427.32 139.88 432.90 139.88L442.97 139.88C448.07 139.88 451.20 136.46 451.20 130.88L451.20 16.48C451.20 10.90 454.62 7.48 460.20 7.48L477.30 7.48C482.88 7.48 486.30 10.90 486.30 16.48L486.30 318.58C486.30 324.16 482.88 327.58 477.30 327.58L460.20 327.58C454.62 327.58 451.20 324.16 451.20 318.58L451.20 197.22Z"/>
+                <path class="hero-ed-glyph" style="--i:5" d="M596.57 7.48C602.15 7.48 605.57 10.90 605.57 16.48L605.57 261.82C605.25 274.88 603.30 286.64 599.72 296.66C596.80 305.37 592.25 313.64 585.75 320.17C579.25 327.14 570.47 331.06 558.77 331.06C547.07 331.06 537.97 327.14 531.47 320.17C524.97 313.64 520.75 305.37 517.82 296.66C514.25 286.64 512.30 274.88 511.98 261.82L511.98 16.48C511.98 10.90 515.39 7.48 520.98 7.48L538.07 7.48C543.65 7.48 547.07 10.90 547.07 16.48L547.07 261.82C547.07 270.96 548.70 277.06 551.95 281.85C553.57 284.03 555.85 285.33 558.77 285.33C564.95 285.33 567.88 280.11 569.17 273.57C570.15 270.53 570.47 266.61 570.47 261.82L570.47 16.48C570.47 10.90 573.89 7.48 579.47 7.48L596.57 7.48Z"/>
+                <path class="hero-ed-glyph" style="--i:6" d="M631.25 16.48C631.25 10.90 634.67 7.48 640.25 7.48L657.35 7.48C662.93 7.48 666.35 10.90 666.35 16.48L666.35 318.58C666.35 324.16 662.93 327.58 657.35 327.58L640.25 327.58C634.67 327.58 631.25 324.16 631.25 318.58L631.25 16.48Z"/>
+              </g>
+            </svg>
+
+            <div class="hero-ed-flanks">
+              <div class="hero-ed-issue">
+                <span>1996.05.03</span>
+              </div>
+              <div class="hero-ed-credit" lang="zh-CN">© 徐京徽</div>
+            </div>
+          </div>
+
+          <!-- Foreground studio portrait optically centered & scaled for magazine-cover lock -->
+          <div class="hero-ed-portrait-wrap">
+            <svg class="portrait hero-ed-portrait-svg" viewBox="924 0 900 846" role="img" aria-label="徐京徽">
+              <defs>
+                <mask id="hero-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="1859" height="846" style="mask-type:alpha">
+                  <image href="/assets/xu-jinghui-mask.png" width="1859" height="846"/>
+                </mask>
+              </defs>
+              <g id="hero-photo" mask="url(#hero-cutout)">
+                <image href="/assets/xu-jinghui.jpeg" width="1859" height="846"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bottom-left & bottom-right editorial statements anchored to viewport rails -->
+        <div class="hero-ed-corners" lang="en">
+          <div class="hero-ed-corner-left">
+            <svg class="hero-ed-barcode" viewBox="0 0 16 64" width="14" height="56" aria-hidden="true">
+              <rect y="0" width="16" height="2.4"/>
+              <rect y="4.8" width="16" height="1.2"/>
+              <rect y="8.2" width="16" height="3.2"/>
+              <rect y="13.8" width="16" height="1.1"/>
+              <rect y="17.2" width="16" height="2.2"/>
+              <rect y="21.6" width="16" height="1.0"/>
+              <rect y="25.0" width="16" height="3.0"/>
+              <rect y="30.4" width="16" height="1.4"/>
+              <rect y="34.0" width="16" height="1.0"/>
+              <rect y="37.4" width="16" height="2.8"/>
+              <rect y="42.6" width="16" height="1.2"/>
+              <rect y="46.2" width="16" height="2.2"/>
+              <rect y="50.8" width="16" height="1.1"/>
+              <rect y="54.2" width="16" height="3.0"/>
+              <rect y="59.6" width="16" height="1.6"/>
+              <rect y="62.6" width="16" height="1.4"/>
+            </svg>
+            <p class="hero-ed-quote">Building demos is easy.<br><strong>The challenge is<br>making it real.</strong></p>
+          </div>
+          <div class="hero-ed-corner-right">
+            <p class="hero-ed-quote">When AI becomes<br><strong>intentional, it doesn’t</strong><br>just generate media<br>— it builds worlds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="story" class="page-section story-section" aria-label="关于" tabindex="-1">
+      <div class="section-bar"><span data-entrance><span aria-hidden="true"><span class="heading-number">01</span> — </span>关于</span></div>
+      <div class="story-mount"></div>
+    </section>
+    <section id="works" class="page-section works-section" aria-labelledby="works-title" tabindex="-1">
+      <div class="section-bar"><h2 data-entrance id="works-title"><span aria-hidden="true"><span class="heading-number">02</span> — </span>代表项目</h2><a class="section-index" data-entrance="body" href="/career/#projects" aria-label="查看更多代表项目">更多</a></div>
+      <div class="works-mount"></div>
+    </section>
+    <section id="papers" class="page-section papers-section" aria-labelledby="papers-title" tabindex="-1">
+      <span id="services" aria-hidden="true"></span>
+      <div class="section-bar"><h2 data-entrance id="papers-title"><span aria-hidden="true"><span class="heading-number">03</span> — </span>论文</h2><a class="section-index" data-entrance="body" href="/research/" aria-label="查看更多研究论文">更多</a></div>
+      <ol class="paper-list" aria-label="研究论文，按年份倒序">
+        <li>
+          <a class="paper-item" href="https://arxiv.org/abs/2204.08977" target="_blank" rel="noopener noreferrer">
+            <time data-entrance datetime="2022"><span class="heading-number">2022</span></time>
+            <div class="paper-title"><h3 data-entrance>声音掩蔽与自动语音识别安全</h3><p data-entrance="body" lang="en">Disappeared Command: Spoofing Attack On Automatic Speech Recognition Systems with Sound Masking</p></div>
+            <span class="paper-arrow" data-entrance="detail" aria-hidden="true"><svg focusable="false" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55"><use href="#arrow-up-right-path"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="paper-item" href="https://link.springer.com/article/10.1186/s42400-021-00079-5" target="_blank" rel="noopener noreferrer">
+            <time data-entrance datetime="2021"><span class="heading-number">2021</span></time>
+            <div class="paper-title"><h3 data-entrance>DeepMal 与静态恶意代码检测</h3><p data-entrance="body" lang="en">DeepMal: maliciousness-Preserving adversarial instruction learning against static malware detection</p></div>
+            <span class="paper-arrow" data-entrance="detail" aria-hidden="true"><svg focusable="false" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55"><use href="#arrow-up-right-path"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="paper-item" href="https://ieeexplore.ieee.org/document/9343232" target="_blank" rel="noopener noreferrer">
+            <time data-entrance datetime="2020"><span class="heading-number">2020</span></time>
+            <div class="paper-title"><h3 data-entrance>循环神经网络异常检测中的数据投毒</h3><p data-entrance="body" lang="en">An Approach for Poisoning Attacks against RNN-Based Cyber Anomaly Detection</p></div>
+            <span class="paper-arrow" data-entrance="detail" aria-hidden="true"><svg focusable="false" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55"><use href="#arrow-up-right-path"/></svg></span>
+          </a>
+        </li>
+      </ol>
+    </section>
+    <section id="gallery" class="page-section gallery-section" aria-labelledby="gallery-title" tabindex="-1">
+      <div class="section-bar"><h2 data-entrance id="gallery-title"><span aria-hidden="true"><span class="heading-number">04</span> — </span>演讲与媒体</h2><a class="section-index" data-entrance="body" href="/talks/" aria-label="查看更多演讲与媒体">更多</a></div>
+      <div class="gallery-mount"></div>
+    </section>
+    <section id="contact" class="page-section contact-section" aria-labelledby="contact-title" tabindex="-1">
+      <span id="message" aria-hidden="true"></span>
+      <div class="section-bar"><h2 data-entrance id="contact-title"><span aria-hidden="true"><span class="heading-number">05</span> — </span>联系</h2></div>
+      <div class="contact-mount"></div>
+    </section>
+  </main>
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-thumb"></div></div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      if (!root.classList.contains('intro-playing')) return;
+      const main = document.querySelector('main');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const curtain = document.querySelector('.site-hello');
+      const portraitSvg = document.querySelector('.hero-ed-portrait-svg');
+      const words = curtain.querySelectorAll('.hello-words span');
+      let frame, fallback, previousBeat, active = -1;
+      main.inert = true;
+
+      // Advance at most one greeting per rendered frame, even on a busy phone.
+      function tick(time) {
+        previousBeat ??= time;
+        const hold = active < 0 ? 500 : Number(words[active].dataset.holdMs || 150);
+        if (time - previousBeat >= hold) {
+          previousBeat = time;
+          if (active === words.length - 1) {
+            root.style.setProperty('--hero-in-base', '.22s');
+            root.classList.add('intro-leaving', 'hero-reveal');
+            fallback = setTimeout(finish, 2300);
+            return;
+          }
+          if (active >= 0) words[active].removeAttribute('data-current');
+          words[++active].setAttribute('data-current', '');
+          root.classList.add('intro-reading');
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      function uncover() {
+        main.inert = false;
+        root.classList.remove('intro-covered');
+      }
+      function finish() {
+        uncover();
+        root.classList.add('hero-reveal');
+        root.classList.remove('intro-playing', 'intro-reading', 'intro-leaving');
+        cancelAnimationFrame(frame);
+        clearTimeout(fallback);
+        document.removeEventListener('animationend', onEnd);
+        motion.removeEventListener('change', finish);
+        window.removeEventListener('pagehide', finish);
+      }
+      function onEnd(event) {
+        if (event.target === curtain && event.animationName === 'flatten-hem') uncover();
+        if (event.target === portraitSvg && event.animationName === 'hero-portrait-in') finish();
+      }
+
+      document.addEventListener('animationend', onEnd);
+      motion.addEventListener('change', finish);
+      window.addEventListener('pagehide', finish, { once: true });
+      if (motion.matches || getComputedStyle(curtain).display === 'none') finish();
+      else frame = requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

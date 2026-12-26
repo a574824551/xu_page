@@ -1,0 +1,190 @@
+/* Optical smoked silver glass: ultra-restrained at rest, awakening a localized
+   bottom-lip silver reflection and crystal facet on hover/focus. Zero neon tint. */
+:where(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close) {
+  --glass-tint: rgb(30 32 37 / .62);
+  --glass-light: .11;
+  --glass-blur: 14px;
+  --glass-shadow: 0 8px 22px -6px rgb(0 0 0 / .32);
+  --glass-shadow-hover: 0 14px 32px -8px rgb(0 0 0 / .48), 0 4px 16px -6px rgb(240 244 252 / .18);
+  --glass-lip-hover: inset 0 1px 0 rgb(255 255 255 / .20), inset 0 -1px 0 rgb(255 255 255 / .46), inset 0 -11px 18px -10px rgb(255 255 255 / .22);
+}
+:is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close) {
+  isolation: isolate;
+  box-sizing: border-box;
+  border: 1px solid rgb(255 255 255 / .08);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 22% -26%, rgb(255 255 255 / var(--glass-light)), transparent 62%),
+    linear-gradient(132deg, rgb(255 255 255 / .055) 0%, rgb(255 255 255 / .018) 44%, transparent 48%, rgb(255 255 255 / .022) 100%),
+    var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(.85);
+  backdrop-filter: blur(var(--glass-blur)) saturate(.85);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .12),
+    inset 0 -1px 0 rgb(0 0 0 / .28),
+    var(--glass-shadow);
+}
+.contact-orb {
+  --glass-tint: rgb(36 39 45 / .56);
+  --glass-light: .14;
+  --glass-blur: 14px;
+  --glass-shadow: 0 14px 32px -12px rgb(0 0 0 / .46);
+}
+.footer-methods a,
+.contact-footer-icons a {
+  --glass-tint: rgb(30 33 38 / .54);
+  --glass-light: .09;
+  --glass-blur: 12px;
+  --glass-shadow: 0 6px 16px -6px rgb(0 0 0 / .34);
+}
+.contact-footer-icons a {
+  color: rgb(255 255 255 / .78);
+  --glass-shadow-hover: 0 10px 24px -6px rgb(0 0 0 / .44), 0 3px 12px -5px rgb(240 244 252 / .18);
+  --glass-lip-hover: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -1px 0 rgb(255 255 255 / .44), inset 0 -9px 14px -8px rgb(255 255 255 / .20);
+}
+:is(.floating-menu, .menu-close) {
+  --glass-tint: rgb(24 26 30 / .84);
+  --glass-light: .10;
+  --glass-blur: 16px;
+  --glass-shadow: 0 8px 24px -6px rgb(0 0 0 / .30);
+  --glass-shadow-hover: 0 12px 28px -6px rgb(0 0 0 / .40), 0 3px 14px -6px rgb(235 240 250 / .16);
+}
+
+/* Thin directional optical edge. Calm at rest; sharpens cleanly on hover. */
+:is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: .64;
+  background: conic-gradient(from 12deg,
+    rgb(255 255 255 / .34), rgb(230 234 240 / .08) 18%, rgb(225 230 236 / .06) 32%,
+    rgb(255 255 255 / .24) 48%, rgb(225 230 236 / .08) 64%, rgb(225 230 236 / .07) 76%,
+    rgb(255 255 255 / .42) 91%, rgb(255 255 255 / .34));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.footer-methods a::after,
+.contact-footer-icons a::after { opacity: .56; }
+
+:is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -44% -12%;
+  border-radius: 49%;
+  background:
+    radial-gradient(ellipse 68% 34% at 50% 88%, rgb(255 255 255 / .22), transparent 68%),
+    radial-gradient(ellipse at var(--glass-x, 28%) var(--glass-y, 30%), rgb(255 255 255 / .11), transparent 56%),
+    linear-gradient(134deg, rgb(255 255 255 / .11) 0%, rgb(255 255 255 / .03) 46%, transparent 54%, rgb(255 255 255 / .05) 100%);
+  transform: translateY(102%);
+}
+:is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close):focus-visible {
+  outline: 2px solid #f4f5f6;
+  outline-offset: 4px;
+  color: #fff;
+  border-color: rgb(255 255 255 / .22);
+  box-shadow: var(--glass-lip-hover), var(--glass-shadow-hover);
+}
+:is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close):focus-visible::after {
+  opacity: .96;
+}
+:is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close):focus-visible::before {
+  transform: translateY(0);
+}
+@media (hover: hover) {
+  :is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close):hover {
+    color: #fff;
+    border-color: rgb(255 255 255 / .20);
+    box-shadow: var(--glass-lip-hover), var(--glass-shadow-hover);
+  }
+  :is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close):hover::after {
+    opacity: .96;
+  }
+  :is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close):hover::before {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.floating-menu, .menu-close) {
+    transition: box-shadow .32s cubic-bezier(.22,.72,.24,1), border-color .32s cubic-bezier(.22,.72,.24,1), opacity .35s ease, transform .35s cubic-bezier(.22,.72,.24,1);
+  }
+  :is(.contact-orb, .footer-methods a, .contact-footer-icons a, .floating-menu, .menu-close)::after {
+    transition: opacity .32s cubic-bezier(.22,.72,.24,1);
+  }
+  :is(.floating-menu, .menu-close)::before { transition: transform .42s cubic-bezier(.32,.72,.24,1); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-orb::before, .footer-methods a::before, .contact-footer-icons a::before { transition: none; }
+  :is(.contact-orb, .footer-methods a, .contact-footer-icons a):hover::before {
+    animation: glass-wash-in .42s cubic-bezier(.22,.72,.22,1) both;
+  }
+  :is(.contact-orb, .footer-methods a, .contact-footer-icons a)[data-wash="leaving"]:not(:hover):not(:focus-visible)::before {
+    animation: glass-wash-out .37s cubic-bezier(.45,0,.25,1) both;
+  }
+}
+@keyframes glass-wash-in { from { transform: translateY(102%); } to { transform: translateY(0); } }
+@keyframes glass-wash-out { from { transform: translateY(0); } to { transform: translateY(-102%); } }
+
+/* Simplified bare-line menu icon while on the Hero; expands into smoked-glass orb on scroll or open */
+:root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"]::before,
+:root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"]::after {
+  opacity: 0;
+}
+:root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"] i {
+  width: 44%;
+  height: 11px;
+  filter: drop-shadow(0 1px 8px rgb(0 0 0 / .22));
+  transition: transform .28s cubic-bezier(.22,.72,.24,1), opacity .24s ease;
+}
+:root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"] i span {
+  height: 1.75px;
+  border-radius: 999px;
+}
+@media (hover: hover) {
+  :root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"]:hover {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  :root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"]:hover::before,
+  :root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"]:hover::after {
+    opacity: 0;
+  }
+  :root:has(.hero):not(.nav-past-intro) .floating-menu[aria-expanded="false"]:hover i {
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :is(.contact-orb, .footer-methods a, .floating-menu, .menu-close) {
+    background: #393c3e;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  :is(.contact-orb, .footer-methods a, .floating-menu, .menu-close) {
+    background: ButtonFace;
+    border-color: ButtonText;
+    color: ButtonText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :is(.contact-orb, .footer-methods a, .floating-menu, .menu-close)::before,
+  :is(.contact-orb, .footer-methods a, .floating-menu, .menu-close)::after { display: none; }
+}

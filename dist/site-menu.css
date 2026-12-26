@@ -1,0 +1,284 @@
+:root {
+  --menu-ink: #1c1d20;
+  --menu-x: max(clamp(.85rem, 1.35vw, 1.7rem), env(safe-area-inset-right));
+  --menu-y: max(clamp(.85rem, 1.8vw, 1.9rem), env(safe-area-inset-top));
+  --menu-size: clamp(3.15rem, 3.6vw, 3.75rem);
+  --menu-ease: cubic-bezier(.7, 0, .2, 1);
+}
+
+.floating-menu {
+  position: fixed;
+  top: var(--menu-y);
+  right: var(--menu-x);
+  z-index: 16;
+  display: grid;
+  place-items: center;
+  width: var(--menu-size);
+  height: var(--menu-size);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / .25);
+  border-radius: 50%;
+  background: var(--menu-ink);
+  color: #fff;
+  cursor: pointer;
+  visibility: hidden;
+  scale: 0;
+  pointer-events: none;
+}
+:root:not(.intro-playing).nav-ready:has(.hero) .floating-menu,
+:root.intro-leaving.nav-ready:has(.hero) .floating-menu,
+.nav-ready.nav-past-intro .floating-menu,
+.menu-drawer[open] .floating-menu {
+  visibility: visible;
+  scale: 1;
+  pointer-events: auto;
+}
+.floating-menu i {
+  position: relative;
+  width: 30%;
+  height: 10px;
+  pointer-events: none;
+}
+.floating-menu i span {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  translate: 0 -3.5px;
+  rotate: 0deg;
+}
+.floating-menu i span:last-child { translate: 0 3.5px; }
+.menu-drawer.is-visible .floating-menu i span { translate: 0 0; rotate: 45deg; }
+.menu-drawer.is-visible .floating-menu i span:last-child { rotate: -45deg; }
+
+:root:has(.menu-drawer[open]) { overflow: hidden; }
+.menu-drawer {
+  --menu-duration: .68s;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: #fff;
+  background: transparent;
+}
+.menu-drawer:not([open]) { display: none; }
+.menu-drawer::backdrop {
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(8 9 12 / .14), rgb(8 9 12 / .28));
+}
+.menu-drawer.is-visible::backdrop { opacity: 1; }
+.menu-panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, clamp(30rem, 48vw, 52rem));
+  background: linear-gradient(155deg, rgb(34 36 42 / .54) 0%, rgb(19 21 26 / .64) 52%, rgb(24 26 32 / .70) 100%);
+  backdrop-filter: blur(38px) saturate(1.18);
+  -webkit-backdrop-filter: blur(38px) saturate(1.18);
+  border-left: 1px solid rgb(255 255 255 / .22);
+  box-shadow:
+    inset 1px 0 0 rgb(255 255 255 / .12),
+    -28px 0 72px rgb(0 0 0 / .32);
+  transform: translateX(100%);
+}
+.menu-drawer.is-visible .menu-panel { transform: translateX(0); }
+
+/* Fine architectural hairline frame with corner node circles */
+.menu-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.menu-frame-line {
+  position: absolute;
+  left: 0;
+  right: clamp(1.5rem, 3.2vw, 3.2rem);
+  height: 1px;
+  background: rgb(255 255 255 / .16);
+}
+.menu-frame-top {
+  top: calc(var(--menu-y) + var(--menu-size) / 2);
+  right: calc(var(--menu-x) + var(--menu-size) + 1.15rem);
+}
+.menu-frame-bottom { bottom: clamp(1.8rem, 4.2svh, 3.4rem); }
+.menu-frame-line i {
+  position: absolute;
+  right: -3.5px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / .46);
+  background: rgb(24 26 32 / .7);
+  transform: translateY(-50%);
+}
+
+.menu-sheet {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: max(clamp(4.4rem, 8.2svh, 6.4rem), calc(var(--menu-y) + var(--menu-size) + 1rem))
+    clamp(2.4rem, 5vw, 5.2rem)
+    max(clamp(2.8rem, 5.8svh, 4.8rem), env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.drawer-links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+.drawer-links a {
+  --drawer-selected: 0;
+  --drawer-indent: clamp(.85rem, 1.25vw, 1.35rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(2.8rem, 4.8vw, 4.6rem) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(.8rem, 1.5vw, 1.4rem);
+  padding-block: clamp(1rem, 2.35svh, 1.95rem);
+  border-bottom: 1px solid rgb(255 255 255 / .12);
+  color: #f0edeb;
+  text-decoration: none;
+}
+.drawer-links a:last-child {
+  border-bottom: 0;
+}
+.drawer-links a:is(:focus-visible, :active, [aria-current]) {
+  --drawer-selected: 1;
+}
+.drawer-links a:focus-visible { outline: 1px solid rgb(255 255 255 / .65); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .drawer-links a:hover { --drawer-selected: 1; }
+  .drawer-links:has(a:hover) a[aria-current]:not(:hover) { --drawer-selected: .45; }
+}
+.drawer-num {
+  font-size: clamp(.78rem, min(.92vw, 1.65svh), .98rem);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  color: #b0a9b0;
+}
+.drawer-title {
+  min-width: 0;
+  padding-inline-end: .35rem;
+}
+.drawer-label {
+  position: relative;
+  display: block;
+  font-size: clamp(1.15rem, min(1.75vw, 2.85svh), 1.8rem);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -.03em;
+  color: #f4f2f0;
+}
+.drawer-label::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + .28em);
+  top: .63em;
+  width: .18em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translateY(-50%) scale(var(--drawer-selected));
+  pointer-events: none;
+}
+.drawer-sub {
+  margin: .32em 0 0;
+  color: #b8b1b8;
+  font-size: clamp(.74rem, min(.88vw, 1.55svh), .92rem);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+.drawer-arrow {
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  align-items: center;
+  height: 1.45em;
+  color: #f0edeb;
+}
+.drawer-arrow svg {
+  display: block;
+  width: clamp(19px, 1.4vw, 25px);
+  height: auto;
+  align-self: center;
+}
+
+@media (max-width: 680px) {
+  .menu-panel { width: 100%; border-left: 0; }
+  .menu-frame-line { right: 1.25rem; }
+  .menu-sheet { padding-inline: max(7vw, 1.5rem); }
+  .menu-title { font-size: clamp(1.75rem, 7.2vw, 2.4rem); }
+  .drawer-links a {
+    --drawer-indent: .65rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: .4rem;
+    padding-block: 1.15rem;
+  }
+  .drawer-num { grid-column: 1 / -1; }
+  .drawer-title { grid-column: 1; }
+  .drawer-arrow { grid-column: 2; }
+  .drawer-label { font-size: clamp(1.2rem, 5vw, 1.55rem); }
+  .drawer-sub { font-size: .82rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .floating-menu { transition: scale .36s var(--menu-ease), visibility .36s; }
+  .floating-menu i span { transition: rotate .24s var(--menu-ease), translate .17s ease-out .12s; }
+  .menu-drawer.is-visible .floating-menu i span { transition: translate .16s ease-in, rotate .27s var(--menu-ease) .10s; }
+  .menu-panel { transition: transform var(--menu-duration) var(--menu-ease); }
+  .menu-drawer::backdrop { transition: opacity .55s var(--menu-ease); }
+  .drawer-title {
+    transform: translateX(calc(var(--drawer-indent) * var(--drawer-selected)));
+    transition: transform .32s cubic-bezier(.15,.7,.25,1);
+  }
+  .drawer-label::before {
+    transition: transform .25s cubic-bezier(.22,.75,.3,1);
+  }
+  .drawer-arrow svg {
+    transform: translate(calc(3px * var(--drawer-selected)), calc(-3px * var(--drawer-selected)));
+    transition: transform .22s ease;
+  }
+  .menu-intro,
+  .drawer-links a {
+    transform: translateX(3.5rem);
+    opacity: 0;
+    transition: transform .5s var(--menu-ease), opacity .28s ease;
+  }
+  .menu-drawer.is-visible .menu-intro,
+  .menu-drawer.is-visible .drawer-links a {
+    transform: none;
+    opacity: 1;
+    transition: transform .72s var(--menu-ease), opacity .38s ease;
+    transition-delay: calc(var(--row, 0) * 38ms + 60ms);
+  }
+  .menu-drawer.is-visible .menu-intro { transition-delay: 20ms; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .floating-menu i {
+    translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+    transition: translate .3s cubic-bezier(.15,.7,.25,1);
+  }
+  .floating-menu {
+    translate: var(--button-x, 0px) var(--button-y, 0px);
+    transition: scale .36s var(--menu-ease), visibility .36s, translate .35s cubic-bezier(.15,.7,.25,1);
+  }
+}
+@media (forced-colors: active) {
+  .menu-panel { background: Canvas; backdrop-filter: none; }
+  .menu-heading, .menu-title, .menu-summary, .drawer-links a, .drawer-num, .drawer-sub { color: CanvasText; }
+  .floating-menu i span { background: ButtonText; }
+}

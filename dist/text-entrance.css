@@ -1,0 +1,14 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(.text-entrances [data-entrance]:not(.text-seen)) { opacity: 0; }
+  [data-entrance="body"] { --text-delay: 55ms; }
+  [data-entrance="detail"] { --text-delay: 105ms; }
+
+  .text-arriving {
+    animation: text-arrival 600ms cubic-bezier(.22,.65,.27,1)
+      calc(var(--text-delay, 0ms) + var(--row-delay, 0ms)) backwards;
+  }
+  @keyframes text-arrival {
+    from { opacity: 0; translate: 0 var(--text-rise, 8px); }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
