@@ -1,0 +1,73 @@
+/* One switch in the existing header, with a 44px tap target. */
+.edition-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font: 500 13px/1.2 "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .02em;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.edition-switch span {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: 34px;
+  height: 20px;
+  padding-inline: 3px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  background: rgb(120 120 120 / .12);
+}
+.edition-switch span::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.edition-switch[aria-checked="true"] span {
+  color: #fff;
+  background: var(--blue, #165dff);
+  border-color: var(--blue, #165dff);
+}
+.edition-switch[aria-checked="true"] span::before { transform: translateX(14px); }
+.edition-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.hero-header .edition-switch {
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / .38);
+}
+.hero-header .edition-switch span {
+  background: rgb(0 0 0 / .16);
+  border-color: rgb(255 255 255 / .8);
+}
+.nav-ready .hero-header .edition-switch {
+  margin-left: auto;
+  margin-right: calc(var(--menu-size) + var(--menu-x) - var(--hero-rail) + 10px);
+}
+.header-inner .edition-switch { margin-left: auto; }
+@media (min-width: 901px) {
+  .header-inner .edition-switch { order: 1; margin-left: 0; }
+  .header-inner .site-nav { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  .header-inner .menu-toggle:not([hidden]) { margin-left: 6px; }
+}
+@media (max-width: 375px) {
+  .header-inner:has(.edition-switch) { gap: 7px; }
+  .edition-switch { gap: 6px; font-size: 12px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .edition-switch span::before { transition: scale .18s ease; }
+  .edition-switch:hover span::before { scale: 1.15; }
+}
+@media (forced-colors: active) {
+  .edition-switch span, .edition-switch[aria-checked="true"] span { border-color: ButtonText; }
+  .edition-switch span::before { background: ButtonText; }
+}
+@media print { .edition-switch { display: none; } }
