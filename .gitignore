@@ -26,4 +26,6 @@ Thumbs.db
 *.bundle
 backups/
 
-# Keep dist tracked: it contains the published site and photo assets.
+# Reproducible output and temporary directories used by build.mjs
+/dist/
+/.build-*/

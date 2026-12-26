@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://xujinghui.com.cn/sitemap.xml

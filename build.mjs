@@ -1,16 +1,15 @@
 // Keep both handoffs intact; install shared controls only in the published copy.
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { cp, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = new URL('.', import.meta.url);
 const source = new URL('src/', root);
-const output = new URL('dist/', root);
+const dist = new URL('dist', root);
 const review = 'https://jojo-portfolio-review.maxwell-tian.chatgpt.site';
 const origin = 'https://xujinghui.com.cn';
 const pages = ['', 'career/', 'research/', 'talks/', 'projects/yongle/', 'contact/'];
 const redirects = ['projects/', 'media/'];
 const classic = ['', 'career/', 'talks/', 'media/', 'projects/', 'projects/yongle/', 'contact/'];
-const simpleRoot = new URL('simple/', output);
 const modernEquivalent = { 'media/': 'talks/#media', 'projects/': 'career/#projects' };
 
 function withSwitch(html, simple, destination) {
@@ -26,46 +25,70 @@ function withSwitch(html, simple, destination) {
     '<script defer src="/edition.js"></script>\n</head>').replace(anchor, control + anchor);
 }
 
-await mkdir(output, { recursive: true });
-await cp(source, output, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
-await cp(new URL('ui/', root), output, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
-for (const path of [...pages, ...redirects]) {
-  const file = new URL(path + 'index.html', output);
-  const html = await readFile(file, 'utf8');
-  let normalized = html.replaceAll(review + '/', origin + '/');
-  if (!path && !normalized.includes('rel="canonical"')) {
-    normalized = normalized.replace('</title>', '</title>\n  <link rel="canonical" href="' + origin + '/">');
+async function build(output) {
+  const simpleRoot = new URL('simple/', output);
+  await cp(source, output, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
+  await cp(new URL('ui/', root), output, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
+  for (const path of [...pages, ...redirects]) {
+    const file = new URL(path + 'index.html', output);
+    const html = await readFile(file, 'utf8');
+    let normalized = html.replaceAll(review + '/', origin + '/');
+    if (!path && !normalized.includes('rel="canonical"')) {
+      normalized = normalized.replace('</title>', '</title>\n  <link rel="canonical" href="' + origin + '/">');
+    }
+    if (!normalized.includes('rel="canonical" href="' + origin + '/') || normalized.includes(review)) {
+      throw new Error('Check canonical and preview URLs in /' + path);
+    }
+    if (pages.includes(path)) {
+      const target = path === 'research/' ? 'career/#papers' : path;
+      normalized = withSwitch(normalized, false, 'simple/' + target);
+    }
+    await writeFile(file, normalized);
   }
-  if (!normalized.includes('rel="canonical" href="' + origin + '/') || normalized.includes(review)) {
-    throw new Error('Check canonical and preview URLs in /' + path);
+
+  // The two editions use the same photographs. Prefix the legacy page URLs,
+  // CSS, script and favicon, leaving shared photos and external links alone.
+  await cp(new URL('simple/', root), simpleRoot, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
+  for (const path of classic) {
+    const file = new URL(path + 'index.html', simpleRoot);
+    const destination = modernEquivalent[path] ?? path;
+    const canonical = origin + '/' + destination.split('#')[0];
+    const html = (await readFile(file, 'utf8'))
+      .replace(/(href|src)="\/(?!\/|assets\/photos\/)/g, '$1="/simple/')
+      .replace(/<link rel="canonical" [^>]+>/, '<link rel="canonical" href="' + canonical + '">')
+      .replace(/<meta property="og:url" [^>]+>/, '<meta property="og:url" content="' + canonical + '">');
+    await writeFile(file, withSwitch(html, true, destination));
   }
-  if (pages.includes(path)) {
-    const target = path === 'research/' ? 'career/#papers' : path;
-    normalized = withSwitch(normalized, false, 'simple/' + target);
-  }
-  await writeFile(file, normalized);
+
+  const urls = pages.map(path => '  <url><loc>' + origin + '/' + path + '</loc></url>');
+  await writeFile(new URL('sitemap.xml', output), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls, '</urlset>', ''
+  ].join('\n'));
+  await writeFile(new URL('robots.txt', output), 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');
 }
 
-// The two editions use the same photographs. Prefix the legacy page URLs,
-// CSS, script and favicon, leaving shared photos and external links alone.
-await cp(new URL('simple/', root), simpleRoot, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
-for (const path of classic) {
-  const file = new URL(path + 'index.html', simpleRoot);
-  const destination = modernEquivalent[path] ?? path;
-  const canonical = origin + '/' + destination.split('#')[0];
-  const html = (await readFile(file, 'utf8'))
-    .replace(/(href|src)="\/(?!\/|assets\/photos\/)/g, '$1="/simple/')
-    .replace(/<link rel="canonical" [^>]+>/, '<link rel="canonical" href="' + canonical + '">')
-    .replace(/<meta property="og:url" [^>]+>/, '<meta property="og:url" content="' + canonical + '">');
-  await writeFile(file, withSwitch(html, true, destination));
+// Build from an empty directory. Only swap dist after both editions pass validation.
+const stage = pathToFileURL(await mkdtemp(new URL('.build-', root)) + '/');
+const next = new URL('next/', stage);
+const previous = new URL('previous', stage);
+let restorePrevious = false;
+try {
+  await build(next);
+  try {
+    await rename(dist, previous);
+    restorePrevious = true;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  await rename(next, dist);
+  restorePrevious = false;
+} finally {
+  // If restoring also fails, leave the previous build in place for recovery.
+  if (restorePrevious) await rename(previous, dist);
+  await rm(stage, { recursive: true, force: true });
 }
 
-const urls = pages.map(path => '  <url><loc>' + origin + '/' + path + '</loc></url>');
-await writeFile(new URL('sitemap.xml', output), [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...urls, '</urlset>', ''
-].join('\n'));
-await writeFile(new URL('robots.txt', output), 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');
 console.log('Built ' + pages.length + ' default pages, ' + classic.length + ' simple pages and ' +
-  redirects.length + ' redirects in ' + fileURLToPath(output));
+  redirects.length + ' redirects in ' + fileURLToPath(dist));
