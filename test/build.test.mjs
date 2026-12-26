@@ -43,3 +43,19 @@ test('failed validation leaves the previous output intact and removes staging fi
   assert.equal(await readFile(path('dist/index.html'), 'utf8'), home);
   assert.deepEqual(await readdir(path('.')), files);
 });
+
+test('the simple edition shares brand assets and keeps its own navigation and scripts', async t => {
+  const { path, build } = await fixture(t);
+  build();
+  const home = await readFile(path('dist/simple/index.html'), 'utf8');
+  for (const file of ['archive.css', 'assets/xjh-logo.svg', 'assets/xu-jinghui.jpeg', 'assets/xu-jinghui-mask.png',
+    'simple/styles.css', 'simple/script.js']) {
+    assert.ok(home.includes('="/' + file + '"'), file);
+    assert.ok(existsSync(path('dist/' + file)), file);
+  }
+  assert.ok(home.includes('href="/simple/career/"'));
+  assert.ok(!home.includes('/simple/assets/'));
+  const original = await readFile(path('dist/index.html'), 'utf8');
+  assert.ok(!original.includes('/simple/styles.css'));
+  assert.ok(!original.includes('/simple/script.js'));
+});

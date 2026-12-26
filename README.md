@@ -2,7 +2,7 @@
 
 正式站点为 <https://xujinghui.com.cn/>，简约版为 <https://xujinghui.com.cn/simple/>。日常维护使用 `main`，推送 Git 提交和发布网站是两个独立操作。
 
-默认入口 `/` 保留设计师版的内容与动效。右上角「简约版」开关可切换到 `/simple/` 下的蓝白版，再次点击切回新版。刷新和站内翻页保留当前版本，重新访问根目录仍是新版。
+默认入口 `/` 保留设计师版的内容与动效。右上角「简约版」开关可切换到 `/simple/`，再次点击回到设计师版。刷新和站内翻页保留当前版本，重新访问根目录仍是新版。
 
 ## 版本存档
 
@@ -29,8 +29,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 ## 内容与构建
 
-- `simple/`：从 `6c47e59` 取出的七页静态蓝白版及样式、脚本和图标。两版共用 `src/assets/photos/`，修改文字时按需同步两份页面。
-- `ui/edition.css` 与 `ui/edition.js` 控制开关样式与跨版本锚点。开关由构建脚本注入两版页头，以普通链接保底；研究页对应蓝白版履历的论文区，项目和媒体分别对应新版履历和演讲中的分区。构建时重写蓝白版站内路径，不改外链及共用照片路径。
+- `simple/`：七页浅色简约版，沿用蓝白版的页面路径和资料。页面复用设计师版的 `src/archive.css`、`src/assets/` 下的标志、肖像和照片，独立样式与交互在 `simple/styles.css`、`simple/script.js` 中维护。履历、演讲和访谈使用原生折叠面板，访问带锚点的链接时自动展开对应记录。
+- `ui/edition.css` 与 `ui/edition.js` 控制开关样式与跨版本锚点。开关由构建脚本注入两版页头，以普通链接保底；研究页对应简约版履历的论文区，项目和媒体分别对应设计师版履历和演讲中的分区。构建时只重写简约版的站内路径和独立资源路径。
 
 - `src/`：首次导入时与设计师交付的 `xu-jinghui-portfolio.zip` 中的 `dist/` 完全一致。压缩包 SHA-256：`272ae0a928068ac6b3d779c2fc6205c3cd5c30056fe51c7c34f4e32a88955e3f`。未导入其他站点的托管配置。
 - 后续内容、交互、样式和图片请编辑 `src/`，例如首页 `src/index.html`、项目 `src/works.js`、联系模块 `src/contact.js`。内页有静态文案，调整履历时请同时核对首页、内页及页面元数据。
@@ -41,6 +41,6 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 ## 验证与发布
 
-运行 `node --test test/build.test.mjs` 可在临时目录验证首次构建、旧文件清理和构建失败时的保护。测试不接触线上目录。
+运行 `node --test test/build.test.mjs` 可在临时目录验证首次构建、两版资源路径、旧文件清理和构建失败时的保护。测试不接触线上目录。
 
 仅在确定要发布时，在服务器仓库根目录执行 `bash deploy/release.sh`。脚本先构建，再把 `dist/` 复制到 `/var/www/xujinghui.com.cn/releases/` 下的新目录，最后切换 `current` 软链接。保留脚本输出中的 `Published` 和 `Previous` 路径，方便核对与回退。

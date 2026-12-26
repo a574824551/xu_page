@@ -44,32 +44,50 @@ document.querySelectorAll('[data-filter-scope]').forEach(scope => {
     const button = event.target.closest('[data-filter]');
     if (button) filter(button.dataset.filter);
   });
-  function revealAnchor() {
-    let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
-    const item = items.find(entry => entry.id === id);
-    if (item?.hidden) {
-      filter('all');
-      item.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-  }
-  window.addEventListener('hashchange', revealAnchor);
-  revealAnchor();
+  scope.addEventListener('reveal-record', () => filter('all'));
+});
+
+// A bookmark, including a link from the other edition, shows the full record.
+function revealRecord() {
+  if (!location.hash) return;
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  const article = target?.closest('.timeline-item, .record');
+  if (!article) return;
+  if (article.hidden) article.dispatchEvent(new Event('reveal-record', { bubbles: true }));
+  article.querySelector('details.entry').open = true;
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+window.addEventListener('hashchange', revealRecord);
+revealRecord();
+
+// Include the full text when printing a CV, then return to the reader's view.
+let folded = [];
+window.addEventListener('beforeprint', () => {
+  folded = [...document.querySelectorAll('.entry:not([open])')];
+  folded.forEach(entry => { entry.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  folded.forEach(entry => { entry.open = false; });
+  folded = [];
 });
 
 // Native dialog supplies Escape dismissal and keyboard focus containment.
 const lightbox = document.querySelector('.lightbox');
 if (lightbox && typeof lightbox.showModal === 'function') {
   let trigger;
+  const image = new Image();
+  const caption = lightbox.querySelector('p');
   document.addEventListener('click', event => {
     const anchor = event.target.closest('[data-lightbox]');
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     trigger = anchor;
-    const image = lightbox.querySelector('img');
     image.src = anchor.href;
     image.alt = anchor.dataset.caption;
-    lightbox.querySelector('p').textContent = anchor.dataset.caption;
+    caption.before(image);
+    caption.textContent = anchor.dataset.caption;
     document.body.classList.add('has-lightbox');
     lightbox.showModal();
   });

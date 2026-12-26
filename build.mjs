@@ -46,15 +46,15 @@ async function build(output) {
     await writeFile(file, normalized);
   }
 
-  // The two editions use the same photographs. Prefix the legacy page URLs,
-  // CSS, script and favicon, leaving shared photos and external links alone.
+  // Keep the designer's typography, logo, portrait and photos at their shared URLs.
+  // Navigation and the simple edition's own script and styles stay under /simple/.
   await cp(new URL('simple/', root), simpleRoot, { recursive: true, filter: path => !path.endsWith('.DS_Store') });
   for (const path of classic) {
     const file = new URL(path + 'index.html', simpleRoot);
     const destination = modernEquivalent[path] ?? path;
     const canonical = origin + '/' + destination.split('#')[0];
     const html = (await readFile(file, 'utf8'))
-      .replace(/(href|src)="\/(?!\/|assets\/photos\/)/g, '$1="/simple/')
+      .replace(/(href|src)="\/(?!\/|assets\/|archive\.css")/g, '$1="/simple/')
       .replace(/<link rel="canonical" [^>]+>/, '<link rel="canonical" href="' + canonical + '">')
       .replace(/<meta property="og:url" [^>]+>/, '<meta property="og:url" content="' + canonical + '">');
     await writeFile(file, withSwitch(html, true, destination));
